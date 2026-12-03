@@ -141,7 +141,7 @@
       letter-spacing: 0.04em;
       border-bottom: 2px solid var(--border);
       padding-bottom: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     .lead {
       font-size: 16px;
@@ -149,13 +149,25 @@
     }
     .timeline {
       list-style: none;
-      border-left: 2px solid var(--primary);
-      padding-left: 20px;
-      margin-left: 6px;
+      position: relative;
+      padding-left: 24px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--primary);
     }
     .timeline li {
       position: relative;
-      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      column-gap: 16px;
+      align-items: baseline;
+      margin-bottom: 18px;
     }
     .timeline li:last-child {
       margin-bottom: 0;
@@ -163,10 +175,10 @@
     .timeline li::before {
       content: "";
       position: absolute;
-      left: -26px;
+      left: -24px;
       top: 7px;
-      width: 10px;
-      height: 10px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: var(--accent);
       border: 2px solid var(--primary);
@@ -174,8 +186,10 @@
     .year {
       font-weight: 700;
       color: var(--primary);
-      display: inline-block;
-      min-width: 92px;
+      white-space: nowrap;
+    }
+    .entry {
+      color: var(--text);
     }
     .footer {
       background: #F1F5F9;
@@ -191,6 +205,10 @@
     @media (max-width: 600px) {
       .header { padding: 28px 24px; justify-content: center; text-align: center; }
       .content { padding: 24px; }
+      .timeline li {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+      }
     }
   </style>
 </head>
@@ -216,20 +234,44 @@
       <section class="section">
         <h2>Образование и квалификация</h2>
         <ul class="timeline">
-          <li><span class="year">2014</span> Окончил Бзыбскую среднюю школу № 1.</li>
-          <li><span class="year">2019</span> Окончил Кубанский государственный медицинский университет (КубГМУ) по специальности «Стоматология».</li>
-          <li><span class="year">2021</span> С отличием окончил клиническую ординатуру по специальности «Челюстно-лицевая хирургия» на базе Больницы скорой медицинской помощи (БСМП) г. Краснодара.</li>
-          <li><span class="year">2025</span> Прошёл повышение квалификации по направлению «Основы здоровья и здравоохранения».</li>
+          <li>
+            <span class="year">2014</span>
+            <span class="entry">Завершил обучение в Бзыбской средней школе № 1.</span>
+          </li>
+          <li>
+            <span class="year">2019</span>
+            <span class="entry">Получил высшее медицинское образование в Кубанском государственном медицинском университете (КубГМУ) по специальности «Стоматология».</span>
+          </li>
+          <li>
+            <span class="year">2021</span>
+            <span class="entry">Завершил клиническую ординатуру по специальности «Челюстно-лицевая хирургия» на базе Больницы скорой медицинской помощи (БСМП) г. Краснодара.</span>
+          </li>
+          <li>
+            <span class="year">2025</span>
+            <span class="entry">Освоил программу повышения квалификации по направлению «Основы здоровья и здравоохранения».</span>
+          </li>
         </ul>
       </section>
 
       <section class="section">
         <h2>Профессиональный опыт</h2>
         <ul class="timeline">
-          <li><span class="year">2023</span> Работал социальным работником.</li>
-          <li><span class="year">2023–2024</span> Работал врачом-хирургом в Белоглинской поликлинике (Краснодарский край).</li>
-          <li><span class="year">2024</span> Работал помощником в отделе по работе с гражданами в Министерстве здравоохранения Краснодарского края; также выступал в роли генерального директора и единственного учредителя ООО «АЛМАС» (впоследствии ликвидировано).</li>
-          <li><span class="year">С 2026</span> Утверждён помощником заместителя министра здравоохранения Республики Абхазия; параллельно ведёт приём в стоматологической клинике в г. Гагра.</li>
+          <li>
+            <span class="year">2023</span>
+            <span class="entry">Осуществлял деятельность в сфере социальной поддержки населения (социальный работник).</span>
+          </li>
+          <li>
+            <span class="year">2023–2024</span>
+            <span class="entry">Занимал должность врача-хирурга в Белоглинской поликлинике (Краснодарский край).</span>
+          </li>
+          <li>
+            <span class="year">2024</span>
+            <span class="entry">Занимал должность помощника в отделе по работе с гражданами Министерства здравоохранения Краснодарского края; также являлся генеральным директором и единственным учредителем ООО «АЛМАС».</span>
+          </li>
+          <li>
+            <span class="year">С 2026</span>
+            <span class="entry">Утверждён помощником заместителя министра здравоохранения Республики Абхазия; параллельно ведёт клинический приём в стоматологической клинике в г. Гагра.</span>
+          </li>
         </ul>
       </section>
     </div>

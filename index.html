@@ -29,6 +29,14 @@
     "description": "Врач-стоматолог, челюстно-лицевой хирург и специалист в сфере организации здравоохранения.",
     "url": "https://almasbeikhagush.github.io/",
     "image": "https://almasbeikhagush.github.io/photo.jpg",
+    "sameAs": [
+      "https://surgeon.taplink.ws/",
+      "https://www.instagram.com/almasbeii/",
+      "https://www.threads.com/@nithen_ru",
+      "https://x.com/almasbeii",
+      "https://vk.ru/a_khagush",
+      "https://www.facebook.com/profile.php?id=61585333064518"
+    ],
     "alumniOf": [
       {
         "@type": "EducationalOrganization",
@@ -103,6 +111,10 @@
       background-color: #0F3D3B;
       flex-shrink: 0;
     }
+    .header-info {
+      flex: 1;
+      min-width: 240px;
+    }
     .header-info h1 {
       font-size: 28px;
       font-weight: 700;
@@ -123,6 +135,35 @@
       font-weight: 500;
       padding: 4px 12px;
       border-radius: 999px;
+    }
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .social-link:hover {
+      background: rgba(201, 162, 39, 0.28);
+      border-color: var(--accent);
+    }
+    .social-link.primary-link {
+      background: rgba(201, 162, 39, 0.22);
+      border-color: var(--accent);
+      color: #FEF3C7;
     }
     .content {
       padding: 36px;
@@ -191,6 +232,65 @@
     .entry {
       color: var(--text);
     }
+    .taplink-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px 24px;
+      flex-wrap: wrap;
+    }
+    .taplink-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .taplink-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .taplink-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .taplink-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+    .taplink-btn:hover {
+      background: #16524F;
+    }
+    .qr-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .qr-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
     .footer {
       background: #F1F5F9;
       border-top: 1px solid var(--border);
@@ -204,11 +304,13 @@
     }
     @media (max-width: 600px) {
       .header { padding: 28px 24px; justify-content: center; text-align: center; }
+      .social-links { justify-content: center; }
       .content { padding: 24px; }
       .timeline li {
         grid-template-columns: 1fr;
         row-gap: 4px;
       }
+      .taplink-box { justify-content: center; text-align: center; }
     }
   </style>
 </head>
@@ -220,6 +322,14 @@
         <h1>Хагуш Алмасбей Нугзарович</h1>
         <p class="subtitle">Врач-стоматолог, челюстно-лицевой хирург, специалист по организации здравоохранения</p>
         <span class="badge">Помощник заместителя министра здравоохранения Республики Абхазия</span>
+        <nav class="social-links" aria-label="Официальные профили и ссылки">
+          <a href="https://surgeon.taplink.ws/" target="_blank" rel="me noopener noreferrer" class="social-link primary-link">Taplink</a>
+          <a href="https://www.instagram.com/almasbeii/" target="_blank" rel="me noopener noreferrer" class="social-link">Instagram</a>
+          <a href="https://www.threads.com/@nithen_ru" target="_blank" rel="me noopener noreferrer" class="social-link">Threads</a>
+          <a href="https://x.com/almasbeii" target="_blank" rel="me noopener noreferrer" class="social-link">X (Twitter)</a>
+          <a href="https://vk.ru/a_khagush" target="_blank" rel="me noopener noreferrer" class="social-link">ВКонтакте</a>
+          <a href="https://www.facebook.com/profile.php?id=61585333064518" target="_blank" rel="me noopener noreferrer" class="social-link">Facebook</a>
+        </nav>
       </div>
     </header>
 
@@ -258,7 +368,7 @@
         <ul class="timeline">
           <li>
             <span class="year">2023</span>
-            <span class="entry">Осуществлял деятельность в сфере социальной поддержки населения (социальный работник).</span>
+            <span class="entry">Осуществлял профессиональную деятельность в сфере социальной поддержки населения.</span>
           </li>
           <li>
             <span class="year">2023–2024</span>
@@ -274,6 +384,25 @@
           </li>
         </ul>
       </section>
+
+      <section class="section">
+        <h2>Быстрый переход и QR-код</h2>
+        <div class="taplink-box">
+          <div class="taplink-info">
+            <div class="taplink-title">Страница быстрых ссылок (Taplink)</div>
+            <p class="taplink-desc">
+              Откройте страницу по прямой ссылке или наведите камеру смартфона на QR-код для быстрого перехода.
+            </p>
+            <a href="https://surgeon.taplink.ws/" target="_blank" rel="me noopener noreferrer" class="taplink-btn">
+              surgeon.taplink.ws →
+            </a>
+          </div>
+          <a href="https://surgeon.taplink.ws/" target="_blank" rel="me noopener noreferrer" class="qr-card" title="Открыть Taplink">
+            <div id="taplink-qr"></div>
+            <span class="qr-caption">QR · Taplink</span>
+          </a>
+        </div>
+      </section>
     </div>
 
     <footer class="footer">
@@ -281,5 +410,22 @@
       <span>Хагуш Алмасбей Нугзарович · Almasbei Khagush</span>
     </footer>
   </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (function () {
+      var target = document.getElementById("taplink-qr");
+      if (target && typeof QRCode !== "undefined") {
+        new QRCode(target, {
+          text: "https://surgeon.taplink.ws/",
+          width: 112,
+          height: 112,
+          colorDark: "#1E293B",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
